@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}DocMorph - Professional PDF Suite{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Hero Section -->
+    <div class="text-center mb-20 relative">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-40 -right-40 w-80 h-80 bg-accent-primary/5 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-accent-primary/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="relative z-10">
+            <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-accent-primary via-accent-secondary to-accent-primary rounded-3xl mb-8 animate-glow shadow-glow-lg">
+                <div class="relative">
+                    <i class="fas fa-file-pdf text-4xl text-dark-bg"></i>
+                    <div class="absolute -top-1 -right-1 w-3 h-3 bg-success rounded-full animate-pulse"></div>
+                </div>
+            </div>
+            <h1 class="text-6xl md:text-7xl font-bold gradient-text mb-6 animate-slide-up">
+                DocMorph
+            </h1>
+            <p class="text-2xl text-dark-secondary mb-4 max-w-4xl mx-auto font-light animate-slide-up" style="animation-delay: 0.2s;">
+                Professional PDF manipulation and secure file sharing
+            </p>
+            <p class="text-lg text-dark-tertiary mb-12 max-w-2xl mx-auto animate-slide-up" style="animation-delay: 0.4s;">
+                Enterprise-grade document processing with advanced security
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center animate-slide-up" style="animation-delay: 0.6s;">
+                <a href="{{ url_for('tools') }}" class="btn-primary px-10 py-4 rounded-xl font-semibold text-lg group">
+                    <i class="fas fa-tools mr-3 group-hover:rotate-12 transition-transform"></i>Start Using Tools
+                </a>
+                <a href="{{ url_for('share') }}" class="px-10 py-4 rounded-xl font-semibold text-lg border-2 border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-dark-bg transition-all duration-300 group">
+                    <i class="fas fa-share-alt mr-3 group-hover:scale-110 transition-transform"></i>Share Files
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+        <!-- PDF Processing -->
+        <div class="glass border border-dark-border rounded-2xl p-8 card-hover animate-slide-up group">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-file-pdf text-2xl text-dark-bg"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-accent-primary">PDF Processing</h3>
+            <p class="text-dark-secondary mb-6 leading-relaxed">Merge, split, compress, encrypt, and decrypt PDF files with professional quality and precision.</p>
+            <ul class="space-y-3">
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>Merge multiple PDFs
+                </li>
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>Split into individual pages
+                </li>
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>Compress file size
+                </li>
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>Password protection
+                </li>
+            </ul>
+        </div>
+
+        <!-- File Conversion -->
+        <div class="glass border border-dark-border rounded-2xl p-8 card-hover animate-slide-up group" style="animation-delay: 0.1s">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-info to-accent-primary rounded-xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-exchange-alt text-2xl text-dark-bg"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-accent-primary">File Conversion</h3>
+            <p class="text-dark-secondary mb-6 leading-relaxed">Convert between PDF, DOCX, TXT, and CSV formats seamlessly with high accuracy.</p>
+            <ul class="space-y-3">
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>PDF ⇄ DOCX
+                </li>
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>PDF ⇄ TXT
+                </li>
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>PDF ⇄ CSV
+                </li>
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>Batch processing
+                </li>
+            </ul>
+        </div>
+
+        <!-- Secure Sharing -->
+        <div class="glass border border-dark-border rounded-2xl p-8 card-hover animate-slide-up group" style="animation-delay: 0.2s">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-success to-info rounded-xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-shield-alt text-2xl text-dark-bg"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-accent-primary">Secure Sharing</h3>
+            <p class="text-dark-secondary mb-6 leading-relaxed">Share files securely with unique codes, QR codes, and customizable expiration times.</p>
+            <ul class="space-y-3">
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>Unique access codes
+                </li>
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>QR code generation
+                </li>
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>Auto-expiration
+                </li>
+                <li class="flex items-center text-dark-secondary">
+                    <i class="fas fa-check text-success mr-3 text-sm"></i>Password protection
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="glass border border-dark-border rounded-2xl p-10 mb-20">
+        <h2 class="text-3xl font-bold text-center mb-12 gradient-text">Quick Actions</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <a href="{{ url_for('tools') }}#merge" class="bg-dark-surface border border-dark-border rounded-xl p-6 text-center hover:border-accent-primary transition-all duration-300 group card-hover">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-lg mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-object-group text-xl text-dark-bg"></i>
+                </div>
+                <p class="text-sm font-semibold text-accent-primary">Merge PDFs</p>
+            </a>
+            <a href="{{ url_for('tools') }}#split" class="bg-dark-surface border border-dark-border rounded-xl p-6 text-center hover:border-accent-primary transition-all duration-300 group card-hover">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-info to-accent-primary rounded-lg mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-cut text-xl text-dark-bg"></i>
+                </div>
+                <p class="text-sm font-semibold text-accent-primary">Split PDF</p>
+            </a>
+            <a href="{{ url_for('tools') }}#convert" class="bg-dark-surface border border-dark-border rounded-xl p-6 text-center hover:border-accent-primary transition-all duration-300 group card-hover">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-success to-info rounded-lg mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-exchange-alt text-xl text-dark-bg"></i>
+                </div>
+                <p class="text-sm font-semibold text-accent-primary">Convert Files</p>
+            </a>
+            <a href="{{ url_for('tools') }}#ocr" class="bg-dark-surface border border-dark-border rounded-xl p-6 text-center hover:border-accent-primary transition-all duration-300 group card-hover">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-info to-accent-primary rounded-lg mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-eye text-xl text-dark-bg"></i>
+                </div>
+                <p class="text-sm font-semibold text-accent-primary">OCR Extract</p>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <a href="{{ url_for('share') }}" class="bg-dark-surface border border-dark-border rounded-xl p-6 text-center hover:border-accent-primary transition-all duration-300 group card-hover">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-warning to-success rounded-lg mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-share-alt text-xl text-dark-bg"></i>
+                </div>
+                <p class="text-sm font-semibold text-accent-primary">Share Files</p>
+            </a>
+            <a href="{{ url_for('tools') }}#security" class="bg-dark-surface border border-dark-border rounded-xl p-6 text-center hover:border-accent-primary transition-all duration-300 group card-hover">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-error to-warning rounded-lg mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-lock text-xl text-dark-bg"></i>
+                </div>
+                <p class="text-sm font-semibold text-accent-primary">PDF Security</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mb-20">
+        <div class="glass border border-dark-border rounded-2xl p-8 animate-slide-up">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-xl mb-4">
+                <i class="fas fa-database text-2xl text-dark-bg"></i>
+            </div>
+            <div class="text-4xl font-bold text-accent-primary mb-2">1GB</div>
+            <div class="text-dark-secondary font-medium">Max File Size</div>
+        </div>
+        <div class="glass border border-dark-border rounded-2xl p-8 animate-slide-up" style="animation-delay: 0.1s">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-success to-info rounded-xl mb-4">
+                <i class="fas fa-shield-alt text-2xl text-dark-bg"></i>
+            </div>
+            <div class="text-4xl font-bold text-accent-primary mb-2">Secure</div>
+            <div class="text-dark-secondary font-medium">File Processing</div>
+        </div>
+        <div class="glass border border-dark-border rounded-2xl p-8 animate-slide-up" style="animation-delay: 0.2s">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-info to-accent-primary rounded-xl mb-4">
+                <i class="fas fa-clock text-2xl text-dark-bg"></i>
+            </div>
+            <div class="text-4xl font-bold text-accent-primary mb-2">24/7</div>
+            <div class="text-dark-secondary font-medium">Available</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

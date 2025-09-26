@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}DocMorph Tools - Professional PDF Suite{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Page Header -->
+    <div class="text-center mb-16 relative">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-60 h-60 bg-accent-primary/5 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-accent-primary/5 rounded-full blur-3xl animate-float" style="animation-delay: 3s;"></div>
+        </div>
+        
+        <div class="relative z-10">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-2xl mb-6 animate-glow">
+                <i class="fas fa-tools text-2xl text-dark-bg"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold gradient-text mb-4 animate-slide-up">
+                DocMorph Tools
+            </h1>
+            <p class="text-xl text-dark-secondary mb-2 animate-slide-up" style="animation-delay: 0.2s;">Professional PDF processing tools</p>
+            <p class="text-lg text-dark-tertiary animate-slide-up" style="animation-delay: 0.4s;">Drag-and-drop interface with enterprise-grade security</p>
+        </div>
+    </div>
+
+    <!-- Tools Grid -->
+    <div class="space-y-16">
+        <!-- Merge PDFs -->
+        <div id="merge" class="glass border border-dark-border rounded-2xl p-10 animate-slide-up">
+            <div class="flex items-center mb-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-xl mr-6">
+                    <i class="fas fa-object-group text-2xl text-dark-bg"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-accent-primary">Merge PDFs</h2>
+                    <p class="text-dark-secondary mt-1">Combine multiple PDF files into a single document</p>
+                </div>
+            </div>
+            
+            <form id="mergeForm" class="space-y-6">
+                <div class="file-input-custom rounded-xl p-12 text-center cursor-pointer" onclick="document.getElementById('mergeFiles').click()">
+                    <i class="fas fa-cloud-upload-alt text-5xl text-accent-primary mb-6 animate-pulse-slow"></i>
+                    <p class="text-xl mb-3 font-medium text-accent-primary">Drop PDF files here or click to select</p>
+                    <p class="text-dark-secondary">Select at least 2 PDF files to merge</p>
+                    <input type="file" id="mergeFiles" name="files" multiple accept=".pdf" class="hidden" required>
+                </div>
+                <div id="mergeFileList" class="hidden space-y-3"></div>
+                <button type="submit" class="w-full btn-primary py-4 rounded-xl font-semibold text-lg group">
+                    <i class="fas fa-object-group mr-3 group-hover:rotate-12 transition-transform"></i>Merge PDFs
+                </button>
+            </form>
+        </div>
+
+        <!-- Split PDF -->
+        <div id="split" class="glass border border-dark-border rounded-2xl p-10 animate-slide-up" style="animation-delay: 0.1s">
+            <div class="flex items-center mb-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-info to-accent-primary rounded-xl mr-6">
+                    <i class="fas fa-cut text-2xl text-dark-bg"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-accent-primary">Split PDF</h2>
+                    <p class="text-dark-secondary mt-1">Split a PDF into individual pages</p>
+                </div>
+            </div>
+            
+            <form id="splitForm" class="space-y-6">
+                <div class="file-input-custom rounded-xl p-12 text-center cursor-pointer" onclick="document.getElementById('splitFile').click()">
+                    <i class="fas fa-cloud-upload-alt text-5xl text-info mb-6 animate-pulse-slow"></i>
+                    <p class="text-xl mb-3 font-medium text-accent-primary">Drop PDF file here or click to select</p>
+                    <p class="text-dark-secondary">Select a PDF file to split into pages</p>
+                    <input type="file" id="splitFile" name="file" accept=".pdf" class="hidden" required>
+                </div>
+                <div id="splitFileInfo" class="hidden p-6 bg-dark-surface rounded-xl border border-dark-border"></div>
+                <button type="submit" class="w-full bg-gradient-to-r from-info to-accent-primary text-dark-bg py-4 rounded-xl font-semibold text-lg hover:from-accent-primary hover:to-info transition-all duration-300 group">
+                    <i class="fas fa-cut mr-3 group-hover:rotate-12 transition-transform"></i>Split PDF
+                </button>
+            </form>
+        </div>
+
+        <!-- Compress PDF -->
+        <div id="compress" class="glass border border-dark-border rounded-2xl p-10 animate-slide-up" style="animation-delay: 0.2s">
+            <div class="flex items-center mb-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-success to-info rounded-xl mr-6">
+                    <i class="fas fa-compress text-2xl text-dark-bg"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-accent-primary">Compress PDF</h2>
+                    <p class="text-dark-secondary mt-1">Reduce PDF file size while maintaining quality</p>
+                </div>
+            </div>
+            
+            <form id="compressForm" class="space-y-6">
+                <div class="file-input-custom rounded-xl p-12 text-center cursor-pointer" onclick="document.getElementById('compressFile').click()">
+                    <i class="fas fa-cloud-upload-alt text-5xl text-success mb-6 animate-pulse-slow"></i>
+                    <p class="text-xl mb-3 font-medium text-accent-primary">Drop PDF file here or click to select</p>
+                    <p class="text-dark-secondary">Select a PDF file to compress</p>
+                    <input type="file" id="compressFile" name="file" accept=".pdf" class="hidden" required>
+                </div>
+                <div id="compressFileInfo" class="hidden p-6 bg-dark-surface rounded-xl border border-dark-border"></div>
+                <button type="submit" class="w-full bg-gradient-to-r from-success to-info text-dark-bg py-4 rounded-xl font-semibold text-lg hover:from-info hover:to-success transition-all duration-300 group">
+                    <i class="fas fa-compress mr-3 group-hover:rotate-12 transition-transform"></i>Compress PDF
+                </button>
+            </form>
+        </div>
+
+        <!-- File Conversion -->
+        <div id="convert" class="glass border border-dark-border rounded-2xl p-10 animate-slide-up" style="animation-delay: 0.3s">
+            <div class="flex items-center mb-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-warning to-success rounded-xl mr-6">
+                    <i class="fas fa-exchange-alt text-2xl text-dark-bg"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-accent-primary">File Conversion</h2>
+                    <p class="text-dark-secondary mt-1">Convert between PDF, DOCX, TXT, and CSV formats</p>
+                </div>
+            </div>
+            
+            <form id="convertForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-3 text-accent-primary">Conversion Type</label>
+                        <select id="conversionType" name="conversion_type" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none transition-colors" required>
+                            <option value="">Select conversion type</option>
+                            <option value="pdf_to_docx">PDF → DOCX</option>
+                            <option value="pdf_to_txt">PDF → TXT</option>
+                            <option value="pdf_to_csv">PDF → CSV</option>
+                            <option value="docx_to_pdf">DOCX → PDF</option>
+                            <option value="txt_to_pdf">TXT → PDF</option>
+                            <option value="csv_to_pdf">CSV → PDF</option>
+                            <option value="pptx_to_pdf">PPTX → PDF</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="file-input-custom rounded-xl p-12 text-center cursor-pointer" onclick="document.getElementById('convertFile').click()">
+                    <i class="fas fa-cloud-upload-alt text-5xl text-warning mb-6 animate-pulse-slow"></i>
+                    <p class="text-xl mb-3 font-medium text-accent-primary">Drop file here or click to select</p>
+                    <p class="text-dark-secondary">Select a file to convert</p>
+                    <input type="file" id="convertFile" name="file" class="hidden" required>
+                </div>
+                <div id="convertFileInfo" class="hidden p-6 bg-dark-surface rounded-xl border border-dark-border"></div>
+                <button type="submit" class="w-full bg-gradient-to-r from-warning to-success text-dark-bg py-4 rounded-xl font-semibold text-lg hover:from-success hover:to-warning transition-all duration-300 group">
+                    <i class="fas fa-exchange-alt mr-3 group-hover:rotate-12 transition-transform"></i>Convert File
+                </button>
+            </form>
+        </div>
+
+        <!-- OCR Text Extraction -->
+        <div id="ocr" class="glass border border-dark-border rounded-2xl p-10 animate-slide-up" style="animation-delay: 0.4s">
+            <div class="flex items-center mb-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-info to-accent-primary rounded-xl mr-6">
+                    <i class="fas fa-eye text-2xl text-dark-bg"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-accent-primary">OCR Text Extraction</h2>
+                    <p class="text-dark-secondary mt-1">Extract text from scanned PDFs using advanced OCR technology</p>
+                </div>
+            </div>
+            
+            <form id="ocrForm" class="space-y-6">
+                <div class="file-input-custom rounded-xl p-12 text-center cursor-pointer" onclick="document.getElementById('ocrFile').click()">
+                    <i class="fas fa-cloud-upload-alt text-5xl text-info mb-6 animate-pulse-slow"></i>
+                    <p class="text-xl mb-3 font-medium text-accent-primary">Drop PDF file here or click to select</p>
+                    <p class="text-dark-secondary">Select a PDF file to extract text using OCR</p>
+                    <input type="file" id="ocrFile" name="file" accept=".pdf" class="hidden" required>
+                </div>
+                <div id="ocrFileInfo" class="hidden p-6 bg-dark-surface rounded-xl border border-dark-border"></div>
+                <button type="submit" class="w-full bg-gradient-to-r from-info to-accent-primary text-dark-bg py-4 rounded-xl font-semibold text-lg hover:from-accent-primary hover:to-info transition-all duration-300 group">
+                    <i class="fas fa-eye mr-3 group-hover:rotate-12 transition-transform"></i>Extract Text with OCR
+                </button>
+            </form>
+        </div>
+
+        <!-- Encrypt/Decrypt PDF -->
+        <div id="security" class="glass border border-dark-border rounded-2xl p-10 animate-slide-up" style="animation-delay: 0.5s">
+            <div class="flex items-center mb-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-error to-warning rounded-xl mr-6">
+                    <i class="fas fa-lock text-2xl text-dark-bg"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-accent-primary">PDF Security</h2>
+                    <p class="text-dark-secondary mt-1">Add or remove password protection from PDF files</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Encrypt -->
+                <div class="bg-dark-surface border border-dark-border rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-6 text-error flex items-center">
+                        <i class="fas fa-lock mr-3"></i>Encrypt PDF
+                    </h3>
+                    <form id="encryptForm" class="space-y-4">
+                        <div class="file-input-custom rounded-lg p-8 text-center cursor-pointer" onclick="document.getElementById('encryptFile').click()">
+                            <i class="fas fa-cloud-upload-alt text-3xl text-error mb-3"></i>
+                            <p class="text-sm font-medium text-accent-primary">Select PDF to encrypt</p>
+                            <input type="file" id="encryptFile" name="file" accept=".pdf" class="hidden" required>
+                        </div>
+                        <input type="password" name="password" placeholder="Enter password" class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-3 text-dark-text focus:border-error focus:outline-none transition-colors" required>
+                        <button type="submit" class="w-full bg-gradient-to-r from-error to-warning text-dark-bg py-3 rounded-lg font-semibold hover:from-warning hover:to-error transition-all duration-300 group">
+                            <i class="fas fa-lock mr-2 group-hover:rotate-12 transition-transform"></i>Encrypt PDF
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Decrypt -->
+                <div class="bg-dark-surface border border-dark-border rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-6 text-success flex items-center">
+                        <i class="fas fa-unlock mr-3"></i>Decrypt PDF
+                    </h3>
+                    <form id="decryptForm" class="space-y-4">
+                        <div class="file-input-custom rounded-lg p-8 text-center cursor-pointer" onclick="document.getElementById('decryptFile').click()">
+                            <i class="fas fa-cloud-upload-alt text-3xl text-success mb-3"></i>
+                            <p class="text-sm font-medium text-accent-primary">Select encrypted PDF</p>
+                            <input type="file" id="decryptFile" name="file" accept=".pdf" class="hidden" required>
+                        </div>
+                        <input type="password" name="password" placeholder="Enter password" class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-3 text-dark-text focus:border-success focus:outline-none transition-colors" required>
+                        <button type="submit" class="w-full bg-gradient-to-r from-success to-info text-dark-bg py-3 rounded-lg font-semibold hover:from-info hover:to-success transition-all duration-300 group">
+                            <i class="fas fa-unlock mr-2 group-hover:rotate-12 transition-transform"></i>Decrypt PDF
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="glass border border-dark-border rounded-2xl p-10 text-center max-w-md mx-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-2xl mb-6 animate-pulse">
+                <i class="fas fa-spinner text-2xl text-dark-bg animate-spin"></i>
+            </div>
+            <p class="text-xl font-bold text-accent-primary mb-3">Processing your file...</p>
+            <p class="text-dark-secondary">Please wait while we process your request</p>
+            <div class="mt-6 w-full bg-dark-surface rounded-full h-2">
+                <div class="bg-gradient-to-r from-accent-primary to-accent-secondary h-2 rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tools.js') }}"></script>
+{% endblock %}

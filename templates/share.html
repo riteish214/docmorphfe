@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block title %}Secure File Sharing - DocMorph{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Page Header -->
+    <div class="text-center mb-16 relative">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-60 h-60 bg-success/5 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-info/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="relative z-10">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-success to-info rounded-2xl mb-6 animate-glow">
+                <i class="fas fa-share-alt text-2xl text-dark-bg"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold gradient-text mb-4 animate-slide-up">
+                Secure File Sharing
+            </h1>
+            <p class="text-xl text-dark-secondary mb-2 animate-slide-up" style="animation-delay: 0.2s;">Share files securely with unique codes and QR codes</p>
+            <p class="text-lg text-dark-tertiary animate-slide-up" style="animation-delay: 0.4s;">Enterprise-grade security with customizable access controls</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <!-- Upload Section -->
+        <div class="space-y-10">
+            <!-- File Upload -->
+            <div class="glass border border-dark-border rounded-2xl p-10">
+                <h2 class="text-3xl font-bold mb-8 text-accent-primary flex items-center">
+                    <i class="fas fa-cloud-upload-alt mr-4"></i>Upload File
+                </h2>
+                
+                <form id="fileShareForm" class="space-y-8">
+                    <!-- File Upload Area -->
+                    <div class="file-input-custom rounded-xl p-12 text-center cursor-pointer" onclick="document.getElementById('shareFile').click()">
+                        <i class="fas fa-cloud-upload-alt text-5xl text-success mb-6 animate-pulse-slow"></i>
+                        <p class="text-xl mb-3 font-medium text-accent-primary">Drop file here or click to select</p>
+                        <p class="text-dark-secondary">Support for PDF, DOCX, TXT, CSV files (Max: 1GB)</p>
+                        <input type="file" id="shareFile" name="file" class="hidden" accept=".pdf,.docx,.txt,.csv">
+                    </div>
+                    <div id="fileInfo" class="hidden p-6 bg-dark-surface rounded-xl border border-dark-border"></div>
+
+                    <!-- File Details -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-3 text-accent-primary">Title (Optional)</label>
+                            <input type="text" name="title" placeholder="Enter file title" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-3 text-accent-primary">Expiry Time</label>
+                            <select name="expiry_hours" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none transition-colors">
+                                <option value="1">1 Hour</option>
+                                <option value="6">6 Hours</option>
+                                <option value="24" selected>24 Hours</option>
+                                <option value="72">3 Days</option>
+                                <option value="168">1 Week</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-3 text-accent-primary">Description (Optional)</label>
+                        <textarea name="description" rows="3" placeholder="Enter file description" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none resize-none transition-colors"></textarea>
+                    </div>
+
+                    <!-- Advanced Options -->
+                    <div class="border-t border-dark-border pt-8">
+                        <h3 class="text-xl font-bold mb-6 text-info flex items-center">
+                            <i class="fas fa-cog mr-3"></i>Advanced Options
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-accent-primary">Download Limit (Optional)</label>
+                                <input type="number" name="max_downloads" min="1" max="100" placeholder="Unlimited" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-accent-primary">Access Password (Optional)</label>
+                                <input type="password" name="access_password" placeholder="Enter password" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none transition-colors">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary py-4 rounded-xl font-semibold text-lg group">
+                        <i class="fas fa-share-alt mr-3 group-hover:rotate-12 transition-transform"></i>Share File
+                    </button>
+                </form>
+            </div>
+
+            <!-- Text Share -->
+            <div class="glass border border-dark-border rounded-2xl p-10">
+                <h2 class="text-3xl font-bold mb-8 text-accent-primary flex items-center">
+                    <i class="fas fa-font mr-4"></i>Share Text
+                </h2>
+
+                <form id="textShareForm" class="space-y-8">
+                    <div>
+                        <label class="block text-sm font-medium mb-3 text-accent-primary">Title (Optional)</label>
+                        <input type="text" name="title" placeholder="Enter text title" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-3 text-accent-primary">Text Content</label>
+                        <textarea name="text_content" rows="6" placeholder="Paste or type your text here..." class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none resize-y transition-colors" required></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-3 text-accent-primary">Description (Optional)</label>
+                        <textarea name="description" rows="3" placeholder="Enter description" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none resize-none transition-colors"></textarea>
+                    </div>
+
+                    <div class="border-t border-dark-border pt-8">
+                        <h3 class="text-xl font-bold mb-6 text-info flex items-center">
+                            <i class="fas fa-cog mr-3"></i>Advanced Options
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-accent-primary">Expiry Time</label>
+                                <select name="expiry_hours" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none transition-colors">
+                                    <option value="1">1 Hour</option>
+                                    <option value="6">6 Hours</option>
+                                    <option value="24" selected>24 Hours</option>
+                                    <option value="72">3 Days</option>
+                                    <option value="168">1 Week</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-accent-primary">Access Password (Optional)</label>
+                                <input type="password" name="access_password" placeholder="Enter password" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-accent-primary">Download Limit (Optional)</label>
+                                <input type="number" name="max_downloads" min="1" max="100" placeholder="Unlimited" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none transition-colors">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-info to-success text-dark-bg py-4 rounded-xl font-semibold text-lg hover:from-success hover:to-info transition-all duration-300 group">
+                        <i class="fas fa-share-alt mr-3 group-hover:rotate-12 transition-transform"></i>Share Text
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div class="space-y-10">
+            <!-- Share Result -->
+            <div id="shareResult" class="hidden glass border border-dark-border rounded-2xl p-10">
+                <h2 class="text-3xl font-bold mb-8 text-success flex items-center">
+                    <i class="fas fa-check-circle mr-4"></i>Share Successful
+                </h2>
+                
+                <div class="space-y-8">
+                    <!-- Access Code -->
+                    <div class="bg-dark-surface border border-dark-border rounded-xl p-6">
+                        <label class="block text-sm font-medium mb-3 text-accent-primary">Access Code</label>
+                        <div class="flex">
+                            <input type="text" id="accessCode" readonly class="flex-1 bg-transparent border-none text-3xl font-mono text-success focus:outline-none">
+                            <button onclick="copyToClipboard('accessCode')" class="ml-3 px-4 py-2 bg-success text-dark-bg rounded-lg hover:bg-info transition-colors group">
+                                <i class="fas fa-copy group-hover:scale-110 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Share URL -->
+                    <div class="bg-dark-surface border border-dark-border rounded-xl p-6">
+                        <label class="block text-sm font-medium mb-3 text-accent-primary">Share URL</label>
+                        <div class="flex">
+                            <input type="text" id="shareUrl" readonly class="flex-1 bg-transparent border-none text-sm text-dark-text focus:outline-none">
+                            <button onclick="copyToClipboard('shareUrl')" class="ml-3 px-4 py-2 bg-info text-dark-bg rounded-lg hover:bg-success transition-colors group">
+                                <i class="fas fa-copy group-hover:scale-110 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- QR Code -->
+                    <div class="text-center">
+                        <label class="block text-sm font-medium mb-6 text-accent-primary">QR Code</label>
+                        <div class="inline-block bg-white p-6 rounded-2xl shadow-glow">
+                            <img id="qrCode" src="" alt="QR Code" class="w-56 h-56">
+                        </div>
+                        <p class="text-dark-secondary mt-4">Scan to access shared content</p>
+                    </div>
+
+                    <!-- Expiry Info -->
+                    <div class="bg-warning/10 border border-warning/30 rounded-xl p-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-warning mr-3 text-lg"></i>
+                            <span class="text-sm font-medium">
+                                <strong>Expires:</strong> <span id="expiryTime" class="text-warning"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Access File -->
+            <div class="glass border border-dark-border rounded-2xl p-10">
+                <h2 class="text-3xl font-bold mb-8 text-accent-primary flex items-center">
+                    <i class="fas fa-key mr-4"></i>Access Shared Content
+                </h2>
+                
+                <form id="accessForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-3 text-accent-primary">Access Code</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <input type="text" id="accessCodeInput" placeholder="Enter access code" class="sm:col-span-2 w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-dark-text focus:border-accent-primary focus:outline-none font-mono text-center text-xl transition-colors" required maxlength="8">
+                            <button type="button" id="openQrScannerBtn" class="w-full bg-dark-surface border border-dark-border text-dark-text rounded-xl px-4 py-3 hover:border-accent-primary transition-colors group">
+                                <i class="fas fa-qrcode mr-2 group-hover:scale-110 transition-transform"></i>Scan QR
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-success to-info text-dark-bg py-4 rounded-xl font-semibold text-lg hover:from-info hover:to-success transition-all duration-300 group">
+                        <i class="fas fa-key mr-3 group-hover:rotate-12 transition-transform"></i>Access Content
+                    </button>
+                </form>
+            </div>
+
+            <!-- Instructions -->
+            <div class="glass border border-dark-border rounded-2xl p-10">
+                <h3 class="text-2xl font-bold mb-8 text-accent-primary flex items-center">
+                    <i class="fas fa-info-circle mr-4"></i>How it works
+                </h3>
+                <ul class="space-y-4 text-dark-secondary">
+                    <li class="flex items-start">
+                        <div class="inline-flex items-center justify-center w-8 h-8 bg-gradient-to-br from-success to-info rounded-lg mr-4 mt-1">
+                            <i class="fas fa-check text-dark-bg text-sm"></i>
+                        </div>
+                        <span class="text-lg">Upload your file or text content</span>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="inline-flex items-center justify-center w-8 h-8 bg-gradient-to-br from-success to-info rounded-lg mr-4 mt-1">
+                            <i class="fas fa-check text-dark-bg text-sm"></i>
+                        </div>
+                        <span class="text-lg">Set expiry time and optional password</span>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="inline-flex items-center justify-center w-8 h-8 bg-gradient-to-br from-success to-info rounded-lg mr-4 mt-1">
+                            <i class="fas fa-check text-dark-bg text-sm"></i>
+                        </div>
+                        <span class="text-lg">Share the access code or QR code</span>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="inline-flex items-center justify-center w-8 h-8 bg-gradient-to-br from-success to-info rounded-lg mr-4 mt-1">
+                            <i class="fas fa-check text-dark-bg text-sm"></i>
+                        </div>
+                        <span class="text-lg">Recipients access content with the code</span>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="inline-flex items-center justify-center w-8 h-8 bg-gradient-to-br from-success to-info rounded-lg mr-4 mt-1">
+                            <i class="fas fa-check text-dark-bg text-sm"></i>
+                        </div>
+                        <span class="text-lg">Files auto-delete after expiry time</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="glass border border-dark-border rounded-2xl p-10 text-center max-w-md mx-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-success to-info rounded-2xl mb-6 animate-pulse">
+                <i class="fas fa-spinner text-2xl text-dark-bg animate-spin"></i>
+            </div>
+            <p class="text-xl font-bold text-accent-primary mb-3">Uploading and generating share code...</p>
+            <p class="text-dark-secondary">Please wait while we process your request</p>
+            <div class="mt-6 w-full bg-dark-surface rounded-full h-2">
+                <div class="bg-gradient-to-r from-success to-info h-2 rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Scanner Modal -->
+    <div id="qrScannerModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="glass border border-dark-border rounded-2xl p-6 w-[92%] max-w-xl">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-accent-primary flex items-center">
+                    <i class="fas fa-qrcode mr-3"></i>Scan QR to Access
+                </h3>
+                <button id="closeQrScannerBtn" class="text-dark-tertiary hover:text-accent-primary transition-colors p-2 rounded-lg hover:bg-dark-surface">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            <div class="relative aspect-video bg-black rounded-xl overflow-hidden border border-dark-border">
+                <video id="qrVideo" class="w-full h-full object-cover" playsinline></video>
+                <canvas id="qrCanvas" class="hidden"></canvas>
+            </div>
+            <div class="mt-4 text-sm text-dark-secondary text-center">
+                Point your camera at the QR code. Scanning happens automatically.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="{{ url_for('static', filename='js/share.js') }}"></script>
+{% endblock %}
